@@ -15,7 +15,10 @@ test('groups, subgroups, search and history work without nested interactions', a
   await expect(page.getByRole('searchbox')).toHaveValue('');
   await expect(page.locator('.monitor')).toHaveCount(10);
   await expect(page.locator('a button,a [tabindex="0"]')).toHaveCount(0);
-  await page.locator('.bars').first().focus();
+  const history = page.getByRole('slider').first();
+  await page.locator('.monitor').first().getByRole('link').last().focus();
+  await page.keyboard.press('Tab');
+  await expect(history).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tooltip')).toBeVisible();
   await page.setViewportSize({ width: 320, height: 740 });
