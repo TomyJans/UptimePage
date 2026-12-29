@@ -347,6 +347,7 @@ test('configured navigation remains accessible on mobile and keeps link behavior
   expect(menu!.x).toBeGreaterThanOrEqual(0);
   expect(menu!.x + menu!.width).toBeLessThanOrEqual(320);
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu', { name: 'Navigation', exact: true })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Navigation', exact: true })).toBeFocused();
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(
