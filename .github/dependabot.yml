@@ -6,6 +6,10 @@ updates:
     schedule:
       interval: daily
     groups:
+      # Radix 组件共享弹层状态，需配套升级。
+      radix-ui:
+        patterns:
+          - '@radix-ui/*'
       react-runtime:
         patterns:
           - react
